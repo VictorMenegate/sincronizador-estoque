@@ -1,0 +1,1 @@
+{ "telas": [{ "nome": "inicio", "rota": "/" }, { "nome": "anuncio", "rota": "/?celula=1-5" }, { "nome": "divergencias", "rota": "/divergencias" }, { "nome": "ciclo", "rota": "/ciclos/13" }, { "nome": "estoque", "rota": "/estoque" }, { "nome": "canais", "rota": "/canais" }] }
