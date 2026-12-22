@@ -28,7 +28,7 @@ export function Linhas(p: { rotulos: string[]; series: Serie[]; formato: (n: num
         {p.area && p.series[0] && p.series[0].valores.every((v) => v !== null) && <><defs><linearGradient id={id} x1="0" x2="0" y1="0" y2="1"><stop stopColor={cor(p.series[0], 0)} stopOpacity=".2" /><stop offset="1" stopColor={cor(p.series[0], 0)} stopOpacity="0" /></linearGradient></defs><path fill={`url(#${id})`} d={`${caminho(p.series[0].valores)}L${x(p.rotulos.length - 1)},${y(min)}L${x(0)},${y(min)}Z`} /></>}
         {p.series.map((s, n) => <path key={s.nome} className="linha" stroke={cor(s, n)} strokeDasharray={s.tracejada ? '5 5' : undefined} d={caminho(s.valores)} />)}
         {i !== null && <><line className="mira" x1={x(i)} x2={x(i)} y1="8" y2={A - PE} />{p.series.map((s, n) => { const v = s.valores[i]; return v === null || v === undefined ? null : <circle key={s.nome} cx={x(i)} cy={y(v)} r="4" fill={cor(s, n)} /> })}</>}
-        {p.rotulos.map((r, n) => n % passo === 0 && <text key={n} x={x(n)} y={A - 6} textAnchor={n === 0 ? 'start' : n > p.rotulos.length - passo / 2 ? 'end' : 'middle'}>{r}</text>)}
+        {p.rotulos.map((r, n) => n % passo === 0 && <text key={n} x={x(n)} y={A - 6} textAnchor={n === 0 ? 'start' : n === p.rotulos.length - 1 || n > p.rotulos.length - passo / 2 ? 'end' : 'middle'}>{r}</text>)}
       </svg>
     </figure>
   )

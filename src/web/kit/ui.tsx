@@ -88,5 +88,12 @@ export function Avisos() {
     publicar = (a) => { setLista((l) => [...l.slice(-3), a]); setTimeout(() => setLista((l) => l.filter((x) => x.id !== a.id)), 4500) }
     return () => { publicar = undefined }
   }, [])
-  return <div className="avisos" aria-live="polite">{lista.map((a) => <div key={a.id} className={`aviso aviso-${a.tom}`}>{a.texto}</div>)}</div>
+  const caixa = useRef<HTMLDivElement>(null)
+  // Um diálogo modal cobre o resto da página: reabrir como popover põe o aviso por cima dele.
+  useEffect(() => {
+    const c = caixa.current!
+    if (c.matches(':popover-open')) c.hidePopover()
+    if (lista.length) c.showPopover()
+  }, [lista])
+  return <div ref={caixa} popover="manual" className="avisos" aria-live="polite">{lista.map((a) => <div key={a.id} className={`aviso aviso-${a.tom}`}>{a.texto}</div>)}</div>
 }
