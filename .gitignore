@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-demo/
+*.db
+*.db-*
+.env*
+*.log
+*.tsbuildinfo
+docs/*-celular.png
+!docs/inicio-celular.png
